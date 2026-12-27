@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://cv6yrouxfb0dg"]
 
 [ext_resource type="Texture2D" uid="uid://b3bu1aqegn2qr" path="res://Mini Pixel Pack 3/Projectiles/Player_charged_beam (16 x 16).png" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://ojvsertembcc" path="res://bullet.gd" id="1_v8qja"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
 size = Vector2(14, 14)
 
 [node name="Bullet" type="Area2D" unique_id=54684103]
+script = ExtResource("1_v8qja")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=620608234]
 texture = ExtResource("1_v7oki")
