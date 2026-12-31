@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="kcc-test"
-run/main_scene="uid://6dw4yaf7in58"
+run/main_scene="uid://o36lfdtdh3si"
 config/features=PackedStringArray("4.8")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,13 @@ window/size/window_width_override=720
 window/size/window_height_override=960
 window/stretch/mode="canvas_items"
 window/handheld/orientation=1
+
+[file_customization]
+
+folder_colors={
+"res://scenes/": "purple",
+"res://scripts/": "blue"
+}
 
 [input]
 

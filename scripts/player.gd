@@ -1,6 +1,6 @@
 extends Area2D
 
-const bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")	
+const BULLET_SCENE: PackedScene = preload("res://scenes/bullet.tscn")	
 
 @export_category("Player Stats")
 @export var speed: int = 150
@@ -50,7 +50,7 @@ func shoot() -> void:
 		return
 	can_shoot = false
 	gun_cooldown_timer.start()
-	var bullet: Node = bullet_scene.instantiate()
+	var bullet: Node = BULLET_SCENE.instantiate()
 	
 	# Set the bullet scene as a child of root instead of the Player scene so the bullet 
 	# won't be "attached" to the player and move with it rather then go in a straight line 
