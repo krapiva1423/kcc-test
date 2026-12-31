@@ -9,7 +9,6 @@ const BULLET_SCENE: PackedScene = preload("res://scenes/bullet.tscn")
 @export var gun_cooldown: float = 0.25
 @export var can_shoot: bool = true	
 
-
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var screen_size: Vector2 = get_viewport_rect().size
 @onready var collision_size: Vector2 = collision_shape_2d.shape.get_rect().size
@@ -19,7 +18,7 @@ const BULLET_SCENE: PackedScene = preload("res://scenes/bullet.tscn")
 @onready var gun_cooldown_timer: Timer = $GunCooldownTimer
 
 func _ready() -> void:
-	print(str(collision_size))
+	self.add_to_group("player")
 	gun_cooldown_timer.timeout.connect(_on_gun_cooldown_timer_timeout)
 
 func _process(delta: float) -> void:

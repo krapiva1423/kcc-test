@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b2f1ubm6q4jec"]
+
+[ext_resource type="Script" uid="uid://ce88rv1623g0a" path="res://scripts/enemy_bullet.gd" id="1_qx7rs"]
+[ext_resource type="Texture2D" uid="uid://pu6uylb2nupg" path="res://Mini Pixel Pack 3/Projectiles/Enemy_projectile (16 x 16).png" id="2_qx7rs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8qja"]
+size = Vector2(8, 8)
+
+[node name="EnemyBullet" type="Area2D" unique_id=54684103]
+script = ExtResource("1_qx7rs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=620608234]
+texture = ExtResource("2_qx7rs")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=960226907]
+shape = SubResource("RectangleShape2D_v8qja")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2095014963]

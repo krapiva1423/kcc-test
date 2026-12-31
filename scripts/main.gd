@@ -14,7 +14,8 @@ func spawn_enemies() -> void:
 			#var enemy_position: Vector2 = Vector2(x * (16 + 8) + 24, 16 * 4 + y * 16) 24x64 24x80 
 			var enemy_sprite_width: int = enemy.texture.get_width() / enemy.hframes
 			var enemy_sprite_height: int = enemy.texture.get_height() / enemy.vframes
-			var enemy_position: Vector2 = Vector2(x * (enemy_sprite_width + (enemy_sprite_width / 2)) + 24,
+			var enemy_position: Vector2 = Vector2(x * (enemy_sprite_width + (enemy_sprite_width / 2)) + 
+												  (enemy_sprite_width + (enemy_sprite_width / 2)),
 			 									  enemy_sprite_height * 4 + y * enemy_sprite_height)
 			add_child(enemy)
 			enemy.setup_enemy(enemy_position)

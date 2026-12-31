@@ -2,6 +2,8 @@ extends Area2D
 
 signal died
 
+const BULLET_SCENE: PackedScene = preload("res://scenes/enemy_bullet.tscn")
+
 @export_group("Stats")
 @export var speed: float = 0
 
@@ -47,5 +49,8 @@ func _on_move_timer_timeout() -> void:
 	speed = randf_range(75, 100)
 
 func _on_shoot_timer_timeout() -> void:
+	var bullet: Node = BULLET_SCENE.instantiate()
+	get_tree().rood.add_child(bullet)
+	bullet.set_starting_position(position)
 	shoot_timer.wait_time = randf_range(4, 20)
 	shoot_timer.start()
