@@ -2,6 +2,8 @@ extends Area2D
 
 @export_category("Player Stats")
 @export var speed: int = 150
+@export var shot_cooldown: float = 0.25
+const bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")
 
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 @onready var screen_size: Vector2 = get_viewport_rect().size
