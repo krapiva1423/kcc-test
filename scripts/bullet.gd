@@ -5,7 +5,7 @@ extends Area2D
 @export var speed: int = 250
 
 @onready var bullet: Area2D = $"."
-@onready var visible_on_screen_notifier_2d: VisibleOnScreenEnabler2D = $VisibleOnScreenNotifier2D
+@onready var visible_on_screen_notifier_2d: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 
 func _ready() -> void:
 	bullet.area_entered.connect(_on_bullet_area_entered)
@@ -14,13 +14,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	position.y += -speed * delta
 
-func set_starting_position(starting_position: Vector2):
+func set_starting_position(starting_position: Vector2) -> void:
 	position = starting_position
 
-func _on_bullet_area_entered(area: Area2D):
+func _on_bullet_area_entered(area: Area2D) -> void:
 	if area.is_in_group("enemies"):
 		area.explode()
 		queue_free()
 
-func _on_visible_on_screen_notifier_2d_screen_exited():
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	queue_free()

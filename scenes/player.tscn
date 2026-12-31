@@ -88,4 +88,8 @@ frame_progress = 0.3994924
 shape = SubResource("RectangleShape2D_u1c27")
 
 [node name="GunCooldownTimer" type="Timer" parent="." unique_id=1284801626]
+wait_time = 0.25
 one_shot = true
+
+[node name="StartingPosition" type="Marker2D" parent="." unique_id=1239327928]
+position = Vector2(128, 192)
