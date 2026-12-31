@@ -16,14 +16,15 @@ const BULLET_SCENE: PackedScene = preload("res://scenes/bullet.tscn")
 @onready var boosters: AnimatedSprite2D = $Ship/Boosters
 @onready var starting_position: Marker2D = $StartingPosition
 @onready var gun_cooldown_timer: Timer = $GunCooldownTimer
-
+var current_direction: Vector2
 func _ready() -> void:
 	self.add_to_group("player")
 	gun_cooldown_timer.timeout.connect(_on_gun_cooldown_timer_timeout)
 
 func _process(delta: float) -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	
+	current_direction = input.normalized().snapped(Vector2(1, 1))
+	print(current_direction)
 	if input.x < 0:
 		ship.frame = 0
 		boosters.animation = "left"

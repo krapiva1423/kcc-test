@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bvsm4bu172ps3"]
+
+[ext_resource type="Script" uid="uid://c1ba35iaxp1ym" path="res://scripts/score_counter.gd" id="1_ep32e"]
+[ext_resource type="Texture2D" uid="uid://g1qunha1petm" path="res://Mini Pixel Pack 3/UI objects/Number_font (8 x 8).png" id="1_v1o25"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v1o25"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep32e"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f43bp"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kry78"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqfp5"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qpgf"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbwnf"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecwc4"]
+atlas = ExtResource("1_v1o25")
+region = Rect2(32, 8, 8, 8)
+
+[node name="ScoreCounter" type="HBoxContainer" unique_id=387456791]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 0
+script = ExtResource("1_ep32e")
+
+[node name="Digit0" type="TextureRect" parent="." unique_id=1122434001]
+layout_mode = 2
+texture = SubResource("AtlasTexture_v1o25")
+stretch_mode = 5
+
+[node name="Digit1" type="TextureRect" parent="." unique_id=228105767]
+layout_mode = 2
+texture = SubResource("AtlasTexture_ep32e")
+stretch_mode = 5
+
+[node name="Digit2" type="TextureRect" parent="." unique_id=2073492529]
+layout_mode = 2
+texture = SubResource("AtlasTexture_f43bp")
+stretch_mode = 5
+
+[node name="Digit3" type="TextureRect" parent="." unique_id=791262998]
+layout_mode = 2
+texture = SubResource("AtlasTexture_kry78")
+stretch_mode = 5
+
+[node name="Digit4" type="TextureRect" parent="." unique_id=2109538986]
+layout_mode = 2
+texture = SubResource("AtlasTexture_lqfp5")
+stretch_mode = 5
+
+[node name="Digit5" type="TextureRect" parent="." unique_id=805521784]
+layout_mode = 2
+texture = SubResource("AtlasTexture_2qpgf")
+stretch_mode = 5
+
+[node name="Digit6" type="TextureRect" parent="." unique_id=1006020558]
+layout_mode = 2
+texture = SubResource("AtlasTexture_vbwnf")
+stretch_mode = 5
+
+[node name="Digit7" type="TextureRect" parent="." unique_id=1658902772]
+layout_mode = 2
+texture = SubResource("AtlasTexture_ecwc4")
+stretch_mode = 5
