@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o36lfdtdh3si"]
 
-[ext_resource type="Script" uid="uid://b7muxjxjf4kn2" path="res://main.gd" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://b7muxjxjf4kn2" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://bsgb8grdxi4s5" path="res://Mini Pixel Pack 3/Space_BG (2 frames) (64 x 64).png" id="1_o5qli"]
 
 [sub_resource type="Animation" id="Animation_0xm2m"]
