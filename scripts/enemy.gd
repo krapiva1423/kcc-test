@@ -50,7 +50,7 @@ func _on_move_timer_timeout() -> void:
 
 func _on_shoot_timer_timeout() -> void:
 	var bullet: Node = BULLET_SCENE.instantiate()
-	get_tree().rood.add_child(bullet)
+	get_tree().root.add_child(bullet)
 	bullet.set_starting_position(position)
 	shoot_timer.wait_time = randf_range(4, 20)
 	shoot_timer.start()

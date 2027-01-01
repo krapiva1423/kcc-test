@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bsgb8grdxi4s5" path="res://Mini Pixel Pack 3/Space_BG (2 frames) (64 x 64).png" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cbrwj6uv76t87" path="res://scenes/ui.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://6dw4yaf7in58" path="res://scenes/player.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://badiltelgocpn" path="res://Mini Pixel Pack 3/UI objects/START (48 x 8).png" id="4_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://sw5ew2qnswst" path="res://Mini Pixel Pack 3/UI objects/GAME_OVER (72 x 8).png" id="5_tefeu"]
 
 [sub_resource type="Animation" id="Animation_0xm2m"]
 length = 2.0
@@ -60,5 +62,32 @@ libraries/ = SubResource("AnimationLibrary_1bvp3")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1919272288]
 
 [node name="UI" parent="CanvasLayer" unique_id=391625732 instance=ExtResource("3_sugp2")]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=1976630297]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -4.0
+offset_right = 38.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(3, 3)
+offset_transform_visual_only = false
+
+[node name="StartButton" type="TextureButton" parent="CanvasLayer/CenterContainer" unique_id=1430689564]
+layout_mode = 2
+texture_normal = ExtResource("4_tbgi4")
+
+[node name="GameOver" type="TextureRect" parent="CanvasLayer/CenterContainer" unique_id=1157241615]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-2, 0)
+offset_transform_visual_only = false
+texture = ExtResource("5_tefeu")
 
 [node name="Player" parent="." unique_id=724791897 instance=ExtResource("4_jyhfs")]
