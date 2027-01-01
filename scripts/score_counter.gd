@@ -15,5 +15,5 @@ var digit_coords: Dictionary = {
 
 func display_digits(number: int) -> void:
 	var score: String = "%08d" % number
-	for child_index in range(8):
-		get_child(child_index).texture.region = Rect2(digit_coords[int(score[child_index])], Vector2(8, 8))
+	for child_node_index in range(8):
+		get_child(child_node_index).texture.region = Rect2(digit_coords[int(score[child_node_index])], Vector2(8, 8))

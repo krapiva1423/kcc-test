@@ -4,6 +4,8 @@ const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy.tscn")
 
 var score: int = 0
 
+@onready var ui: MarginContainer = $CanvasLayer/UI
+
 func _ready() -> void:
 	pass
 	
@@ -23,3 +25,4 @@ func spawn_enemies() -> void:
 			
 func _on_enemy_died(value: int) -> void:
 	score += value
+	ui.update_score(score)

@@ -1,9 +1,15 @@
 extends Area2D
 
+signal died
+signal shield_changed
+
 const BULLET_SCENE: PackedScene = preload("res://scenes/bullet.tscn")	
 
 @export_category("Player Stats")
 @export var speed: int = 150
+@export var max_shield: float = 10
+var shield = max_shield:
+	set = set_shield
 
 @export_group("Gun Stats")
 @export var gun_cooldown: float = 0.25
@@ -20,7 +26,8 @@ const BULLET_SCENE: PackedScene = preload("res://scenes/bullet.tscn")
 func _ready() -> void:
 	self.add_to_group("player")
 	gun_cooldown_timer.timeout.connect(_on_gun_cooldown_timer_timeout)
-
+	self.area_entered.connect(_on_player_area_entered)
+	
 func _process(delta: float) -> void:
 	var input: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
@@ -59,3 +66,15 @@ func shoot() -> void:
 
 func _on_gun_cooldown_timer_timeout() -> void:
 	can_shoot = true
+
+func set_shield(value: float) -> void:
+	shield = min(max_shield, value)
+	shield_changed.emit(max_shield, shield)
+	if shield <= 0:
+		self.hide()
+		died.emit()
+
+func _on_player_area_entered(area: Area2D) -> void:
+	if area.is_in_group("enemies"):
+		area.explode()
+		shield -= max_shield / 2
